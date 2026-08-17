@@ -6,13 +6,15 @@ This module is intended to create public DNS zones and resource record sets in A
 Only forward lookup zones can be managed.  Reverse lookup zones incl. PTR record sets are currently not in scope of this module.  
 The zone's name server root record set is managed by Microsoft and cannot be modified. To avoid conflicts with these record sets the module skips processing *azurerm_dns_ns_record* resources that have "@" as their name attribute's value.  
 The module is able to create a management lock on zone resource level in addition to the zone and record set resources themselves. The managment lock resource has a dependency to all other resources to initially allow the creation of the zone and all record sets before applying the lock. Once applied, the lock also affects Terraform itself even if authenticating with a Service Principal. Therefore it is best practice to remove the lock together with any further change and add the lock again afterwards.  
+  
+It needs **Microsoft.Authorization** and **Microsoft.Network** registered as API providers when using with AzureRM provider 5.0.0 or above.  
 
 ### Requirements
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0 |
-| <a name="requirement_azurerm"></a> [hashicorp\/azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.15.0, < 2.0.0 |
+| <a name="requirement_azurerm"></a> [hashicorp\/azurerm](#requirement\_azurerm) | >= 4.30, < 6.0.0 |
 
 ### Resources
 
@@ -42,7 +44,7 @@ The module is able to create a management lock on zone resource level in additio
 | <a name="input_recordset_ns"></a> [recordset_ns](#input\_recordset\_ns) | 'var.recordset_ns' is the main variable for DNS zone's record set resources of record type 'NS' | <pre>type        = map(object({<br>  name                = string<br>  records             = optional(list(string))<br>  tags                = optional(map(string), null)<br>  ttl                 = optional(number, 172800)<br>}))<br></pre> | { } | no |
 | <a name="input_recordset_srv"></a> [recordset_srv](#input\_recordset\_srv) | 'var.recordset_srv' is the main variable for DNS zone's record set resources of record type 'SRV' | <pre>type        = map(object({<br>  name                = string<br>  record              = optional(list(string))<br>  tags                = optional(map(string), null)<br>  ttl                 = optional(number, 3600)<br>}))<br></pre> | { } | no |
 | <a name="input_recordset_txt"></a> [recordset_txt](#input\_recordset\_txt) | 'var.recordset_txt' is the main variable for DNS zone's record set resources of record type 'TXT' | <pre>type        = map(object({<br>  name                = string<br>  record              = optional(list(string))<br>  tags                = optional(map(string), null)<br>  ttl                 = optional(number, 3600)<br>}))<br></pre> | { } | no |
- 
+
 <details>
 <summary><b>Using the variables in the root module</b></summary>
 
@@ -137,3 +139,9 @@ output "azurerm_dns_ns_record_all_recordsets" {
 ```
 NOTE: use the 'flatten' function to remove unnecessary nestings caused by the module's output...
 </details>
+
+### Known Issues
+  
+Known issues are documented with the GitHub repo's issues functionality. Please filter the issues by **Types** and select **Known Issue** to get the appropriate issues and read the results carefully before using the module to avoid negative impacts on your infrastructure.  
+  
+<a name="known_issues"></a> [list of Known Issues](https://github.com/uplink-systems/terraform-module-azurerm-dns/issues?q=type%3A%22known%20issue%22)  
